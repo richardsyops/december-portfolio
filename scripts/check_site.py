@@ -15,7 +15,10 @@ class SiteParser(HTMLParser):
         self.anchors = []
         self.images_without_alt = []
         self.meta = {}
-        self.title_seen = False
+        self.has_canonical = False
+        self.jsonld_parts = []
+        self.in_jsonld = False
+
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         element_id = attrs.get("id")
@@ -29,6 +32,10 @@ class SiteParser(HTMLParser):
             key = attrs.get("name") or attrs.get("property")
             if key:
                 self.meta[key] = attrs.get("content", "")
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.has_canonical = True
+        if tag == "script" and attrs.get("type") == "application/ld+json":
+            self.in_jsonld = True
         for key in ("src", "href"):
             value = attrs.get(key, "")
             if not value:
@@ -37,6 +44,15 @@ class SiteParser(HTMLParser):
                 self.anchors.append(value[1:])
             elif not re.match(r"^(https?:|mailto:|tel:|data:|javascript:)", value):
                 self.refs.append(value.split("#", 1)[0].split("?", 1)[0])
+
+    def handle_data(self, data):
+        if self.in_jsonld:
+            self.jsonld_parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self.in_jsonld:
+            self.in_jsonld = False
+
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
 
@@ -61,24 +77,23 @@ if not re.search(r"<title>[^<]+</title>", html, re.IGNORECASE):
     errors.append("Missing or empty document title")
 if len(parser.meta.get("description", "")) < 50:
     errors.append("Missing or too-short meta description")
-if not re.search(r"<link[^>]+rel=['\\"]canonical['\\"]", html, re.IGNORECASE):
+if not parser.has_canonical:
     errors.append("Missing canonical URL")
 if not (ROOT / "robots.txt").is_file() or not (ROOT / "sitemap.xml").is_file():
     errors.append("robots.txt or sitemap.xml is missing")
-structured = re.search(r"<script type=['\\"]application/ld\\+json['\\"]>(.*?)</script>", html, re.IGNORECASE | re.DOTALL)
-if not structured:
+if not parser.jsonld_parts:
     errors.append("Missing JSON-LD structured data")
 else:
     try:
-        json.loads(structured.group(1))
+        json.loads("".join(parser.jsonld_parts))
     except json.JSONDecodeError as error:
         errors.append(f"Invalid JSON-LD: {error}")
 
 source_files = [index, ROOT / "css/style.css", *sorted((ROOT / "js").glob("*.js"))]
-source = "\\n".join(path.read_text(encoding="utf-8") for path in source_files if path.is_file())
+source = "\n".join(path.read_text(encoding="utf-8") for path in source_files if path.is_file())
 if re.search(r"lorem ipsum|TODO", source, re.IGNORECASE):
     errors.append("Placeholder text or TODO marker found")
 if errors:
-    print("\\n".join("FAIL: " + error for error in errors))
+    print("\n".join("FAIL: " + error for error in errors))
     sys.exit(1)
 print(f"PASS: {len(parser.ids)} unique IDs; {len(parser.refs)} local references; SEO, JSON-LD, image alt text and page links validated.")
