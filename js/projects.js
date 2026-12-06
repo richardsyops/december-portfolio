@@ -77,10 +77,10 @@
   async function loadGitHub() {
     try {
       const [response, profileResponse] = await Promise.all([
-        fetch(\`https://api.github.com/users/\${USER}/repos?type=owner&sort=updated&per_page=100\`, { headers: { Accept: 'application/vnd.github+json' } }),
-        fetch(\`https://api.github.com/users/\${USER}\`, { headers: { Accept: 'application/vnd.github+json' } })
+        fetch(`https://api.github.com/users/${USER}/repos?type=owner&sort=updated&per_page=100`, { headers: { Accept: 'application/vnd.github+json' } }),
+        fetch(`https://api.github.com/users/${USER}`, { headers: { Accept: 'application/vnd.github+json' } })
       ]);
-      if (!response.ok) throw new Error(\`GitHub API returned \${response.status}\`);
+      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
       const data = await response.json();
       if (profileResponse.ok) {
         const profile = await profileResponse.json();
@@ -88,7 +88,7 @@
         if (bio && profile.bio) { bio.textContent = profile.bio; bio.hidden = false; }
         const websiteLink = document.getElementById('profile-website');
         if (websiteLink && profile.blog) {
-          const website = /^https?:\/\//i.test(profile.blog) ? profile.blog : \`https://\${profile.blog}\`;
+          const website = /^https?:\/\//i.test(profile.blog) ? profile.blog : `https://${profile.blog}`;
           try {
             const parsed = new URL(website);
             if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
@@ -100,7 +100,7 @@
         }
         const xLink = document.getElementById('profile-x');
         if (xLink && profile.twitter_username) {
-          xLink.href = \`https://x.com/\${encodeURIComponent(profile.twitter_username)}\`;
+          xLink.href = `https://x.com/${encodeURIComponent(profile.twitter_username)}`;
           xLink.hidden = false;
         }
       }
