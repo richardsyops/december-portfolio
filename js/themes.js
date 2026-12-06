@@ -86,7 +86,7 @@
     ctx?.clearRect(0, 0, width, height);
   }
 
-  themeSelect?.addEventListener('change', event => {
+  window.addEventListener('december:confetti', () => {\n    if (!effects || theme === 'editorial') return;\n    const colors = theme === 'detty' ? ['#e6bd52', '#56d5a0', '#c38cff'] : ['#74e2f5', '#459bd8', '#f1d18b'];\n    for (let i = 0; i < 48; i += 1) {\n      particles.push({ x: width * .5, y: height * .36, vx: (Math.random() - .5) * 7, vy: (Math.random() - 1.1) * 6, r: Math.random() * 3 + 2, life: 45 + Math.random() * 35, confetti: true, color: colors[i % colors.length] });\n    }\n  });\n\n  themeSelect?.addEventListener('change', event => {
     theme = validThemes.includes(event.target.value) ? event.target.value : 'winter';
     apply();
   });
