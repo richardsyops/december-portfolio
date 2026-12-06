@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://richardsyops.github.io/december-portfolio/sitemap.xml
