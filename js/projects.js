@@ -76,9 +76,34 @@
 
   async function loadGitHub() {
     try {
-      const response = await fetch(`https://api.github.com/users/${USER}/repos?type=owner&sort=updated&per_page=100`, { headers: { Accept: 'application/vnd.github+json' } });
-      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+      const [response, profileResponse] = await Promise.all([
+        fetch(\`https://api.github.com/users/\${USER}/repos?type=owner&sort=updated&per_page=100\`, { headers: { Accept: 'application/vnd.github+json' } }),
+        fetch(\`https://api.github.com/users/\${USER}\`, { headers: { Accept: 'application/vnd.github+json' } })
+      ]);
+      if (!response.ok) throw new Error(\`GitHub API returned \${response.status}\`);
       const data = await response.json();
+      if (profileResponse.ok) {
+        const profile = await profileResponse.json();
+        const bio = document.getElementById('github-bio');
+        if (bio && profile.bio) { bio.textContent = profile.bio; bio.hidden = false; }
+        const websiteLink = document.getElementById('profile-website');
+        if (websiteLink && profile.blog) {
+          const website = /^https?:\/\//i.test(profile.blog) ? profile.blog : \`https://\${profile.blog}\`;
+          try {
+            const parsed = new URL(website);
+            if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+              websiteLink.href = parsed.href;
+              websiteLink.textContent = 'Website ↗';
+              websiteLink.hidden = false;
+            }
+          } catch { /* ignore invalid profile URL */ }
+        }
+        const xLink = document.getElementById('profile-x');
+        if (xLink && profile.twitter_username) {
+          xLink.href = \`https://x.com/\${encodeURIComponent(profile.twitter_username)}\`;
+          xLink.hidden = false;
+        }
+      }
       const byName = new Map(data.map(repo => [repo.name.toLowerCase(), repo]));
       projects = curated.map(item => {
         const live = byName.get(item.repo.toLowerCase());
