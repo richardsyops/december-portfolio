@@ -81,6 +81,13 @@
     }
   });
 
+  document.querySelectorAll('#siteNav .nav-link').forEach(link => link.addEventListener('click', () => {
+    const nav = document.getElementById('siteNav');
+    if (nav?.classList.contains('show') && window.bootstrap?.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(nav).hide();
+    }
+  }));
+
   const form = document.getElementById('contact-form');
   const formFeedback = document.getElementById('form-feedback');
   form?.addEventListener('submit', async event => {
