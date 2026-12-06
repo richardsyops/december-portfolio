@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-theme="winter" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08121d">
+  <meta name="description" content="Richard — Frontend & Software Engineer. A December Edition portfolio and 2026 year in review.">
+  <meta property="og:title" content="Richard — December Edition">
+  <meta property="og:description" content="Frontend & Software Engineer. Selected builds, engineering notes and a year in review.">
+  <meta property="og:type" content="website">
+  <title>Richard — December Edition | Frontend & Software Engineer</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="js/themes.js" defer></script>
+  <script src="js/projects.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="festive-canvas" aria-hidden="true"></canvas>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg container-xl py-3" aria-label="Main navigation">
+      <a class="brand-mark" href="#top" aria-label="Richard home"><span class="brand-symbol">R.</span><span class="brand-name">RICHARD<span class="brand-dot">/</span>26</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav" aria-controls="siteNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="siteNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#work">Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="#wrapped">2026 Wrapped</a></li>
+          <li class="nav-item"><a class="nav-link" href="#stack">Stack</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="control-dock ms-lg-4 mt-3 mt-lg-0" aria-label="Appearance controls">
+          <label class="visually-hidden" for="theme-select">Choose visual theme</label>
+          <select id="theme-select" class="control-select" aria-label="Choose visual theme">
+            <option value="winter">Winter Tech</option><option value="detty">Detty December</option><option value="editorial">Minimalist Editorial</option>
+          </select>
+          <button class="icon-control" id="mode-toggle" type="button" aria-label="Switch to light mode" title="Toggle light and dark mode"><span aria-hidden="true">◐</span></button>
+          <button class="icon-control" id="effects-toggle" type="button" aria-pressed="true" aria-label="Turn festive effects off" title="Toggle festive effects"><span aria-hidden="true">✧</span></button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero-section section-shell" id="top">
+      <div class="container-xl">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="status-pip"></span> DECEMBER EDITION <span class="eyebrow-divider">/</span> 2026</p>
+            <h1>Building the web.<br><span class="headline-accent">Making it matter.</span></h1>
+            <p class="hero-intro">I'm <strong>Richard</strong> — a Frontend &amp; Software Engineer focused on useful products, thoughtful interfaces and dependable experiences.</p>
+            <p id="github-bio" class="profile-bio" hidden></p>
+            <p class="typing-line"><span class="typing-prefix">Currently:</span> <span id="typing-text">turning ideas into interfaces</span><span class="typing-cursor" aria-hidden="true"></span></p>
+            <div class="hero-actions">
+              <a class="btn btn-accent" href="#contact">Hire me / Let's build <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-quiet" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-meta"><span>BASED IN NIGERIA</span><span>·</span><span>OPEN TO THE RIGHT OPPORTUNITY</span></div>
+          </div>
+          <aside class="hero-side" aria-label="Countdown to 2027">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="hero-index">FIELD NOTES <span>NO. 0126</span></div>
+            <div class="countdown-card">
+              <p class="eyebrow">THE NEXT CHAPTER BEGINS IN</p>
+              <div class="countdown-grid" aria-live="off">
+                <div><strong id="count-days">--</strong><span>DAYS</span></div>
+                <div><strong id="count-hours">--</strong><span>HOURS</span></div>
+                <div><strong id="count-minutes">--</strong><span>MIN</span></div>
+                <div><strong id="count-seconds">--</strong><span>SEC</span></div>
+              </div>
+              <p class="countdown-foot">01 JANUARY 2027 <span>00:00</span></p>
+            </div>
+            <div class="hero-side-note"><span class="note-line"></span><span>Curiosity, shipped.</span></div>
+          </aside>
+        </div>
+        <div class="hero-bottomline"><span>SELECTED WORK / 2026</span><span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
+      </div>
+    </section>
+
+    <section class="section-shell review-section" id="wrapped">
+      <div class="container-xl">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / THE YEAR IN REVIEW</p><h2>A year of <em>making.</em></h2></div>
+          <p class="section-aside">A snapshot of the work, tools and direction behind the builds. Live repository data is labelled; editorial milestones are not presented as commit totals.</p>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">FEATURED BUILDS</span><strong class="counter" data-count="6">0</strong><span class="stat-note">Selected projects in this edition</span></article>
+          <article class="stat-card"><span class="stat-label">CORE SKILLS</span><strong class="counter" data-count="8">0</strong><span class="stat-note">Tools and practices in the stack</span></article>
+          <article class="stat-card"><span class="stat-label">VISUAL WORLDS</span><strong class="counter" data-count="3">0</strong><span class="stat-note">Distinct ways to experience this site</span></article>
+          <article class="stat-card"><span class="stat-label">2026 PUBLIC COMMITS</span><strong id="commit-count" class="counter">—</strong><span class="stat-note" id="commit-count-note">Awaiting GitHub activity data</span></article>
+          <article class="stat-card stat-card-live"><span class="stat-label">PUBLIC REPOSITORIES</span><strong id="repo-count" class="counter">—</strong><span class="stat-note" id="repo-count-note">Awaiting GitHub data</span></article>
+        </div>
+        <div class="wrapped-panel">
+          <div class="wrapped-copy">
+            <p class="eyebrow">THE SHAREABLE RECAP</p>
+            <h3>2026 Dev<br><em>Wrapped.</em></h3>
+            <p>A compact recap of the projects and tools featured here. Share the card, or copy the summary as text.</p>
+            <div class="wrapped-actions"><button class="btn btn-accent" id="share-wrapped" type="button">Share my wrapped ↗</button><button class="text-button" id="copy-wrapped" type="button">Copy summary</button></div>
+            <p class="share-feedback" id="share-feedback" role="status" aria-live="polite"></p>
+          </div>
+          <div class="wrapped-card" id="wrapped-card">
+            <div class="wrapped-card-top"><span>RICHARD / DEV WRAPPED</span><span>2026 ↗</span></div>
+            <div class="wrapped-card-title">A year of<br><span>shipping ideas.</span></div>
+            <div class="wrapped-card-bottom"><div><strong>06</strong><span>FEATURED BUILDS</span></div><div><strong>08</strong><span>CORE SKILLS</span></div><div><strong>03</strong><span>THEMES</span></div></div>
+            <div class="wrapped-card-signature">FRONTEND &amp; SOFTWARE ENGINEERING</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell work-section" id="work">
+      <div class="container-xl">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / SELECTED PROJECTS</p><h2>Proof of <em>practice.</em></h2></div>
+          <p class="section-aside">A curated selection from my GitHub work. Repository details refresh from GitHub when available; curated project context keeps the page useful when the API is unavailable.</p>
+        </div>
+        <div class="project-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all" type="button" aria-pressed="true">All work <span id="all-count">06</span></button>
+            <button class="filter-btn" data-filter="frontend" type="button" aria-pressed="false">Frontend</button>
+            <button class="filter-btn" data-filter="fullstack" type="button" aria-pressed="false">Full-stack / Tools</button>
+          </div>
+          <span class="project-source" id="project-source">CURATED FROM GITHUB</span>
+        </div>
+        <div class="row g-4" id="project-grid" aria-live="polite">
+          <div class="col-md-6 col-xl-4"><article class="project-card skeleton-card" aria-label="Loading projects"><div class="skeleton-block"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></article></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell stack-section" id="stack">
+      <div class="container-xl">
+        <div class="section-heading">
+          <div><p class="eyebrow">03 / ENGINEERING STACK</p><h2>Tools for the <em>job.</em></h2></div>
+          <p class="section-aside">A practical toolkit for building responsive, accessible interfaces and connecting them to real services.</p>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-item"><span class="stack-number">01</span><strong>HTML5</strong><span>Semantic structure</span></div>
+          <div class="stack-item"><span class="stack-number">02</span><strong>CSS3</strong><span>Responsive systems</span></div>
+          <div class="stack-item"><span class="stack-number">03</span><strong>Bootstrap 5</strong><span>Rapid layout</span></div>
+          <div class="stack-item"><span class="stack-number">04</span><strong>JavaScript</strong><span>Vanilla ES6+</span></div>
+          <div class="stack-item"><span class="stack-number">05</span><strong>Git &amp; GitHub</strong><span>Branch-first workflow</span></div>
+          <div class="stack-item"><span class="stack-number">06</span><strong>UI / UX</strong><span>Responsive interaction</span></div>
+          <div class="stack-item"><span class="stack-number">07</span><strong>REST APIs</strong><span>Data integration</span></div>
+          <div class="stack-item"><span class="stack-number">08</span><strong>Web performance</strong><span>Lean browser-native code</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell contact-section" id="contact">
+      <div class="container-xl">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <p class="eyebrow">04 / THE NEXT BUILD</p>
+            <h2>Have a good<br><em>problem?</em></h2>
+            <p>Available for Frontend &amp; Software Engineering roles, focused freelance work and December sprints. Tell me what you're trying to build.</p>
+            <div class="availability"><span class="status-pip"></span> OPEN TO SELECT PROJECTS &amp; ROLES</div>
+            <div class="social-links"><a href="https://github.com/richardsyops" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a><a href="https://github.com/richardsyops?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories ↗</a><a id="profile-website" hidden target="_blank" rel="noopener noreferrer">Website ↗</a><a id="profile-x" hidden target="_blank" rel="noopener noreferrer">X profile ↗</a></div>
+          </div>
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-topline"><span>START A CONVERSATION</span><span>01 — 03</span></div>
+            <div class="mb-3"><label for="contact-name" class="form-label">Your name</label><input id="contact-name" name="name" class="form-control" type="text" autocomplete="name" minlength="2" maxlength="80" required placeholder="Name"></div>
+            <div class="mb-3"><label for="contact-email" class="form-label">Your email</label><input id="contact-email" name="email" class="form-control" type="email" autocomplete="email" maxlength="120" required placeholder="you@example.com"></div>
+            <div class="mb-3"><label for="contact-message" class="form-label">What are you building?</label><textarea id="contact-message" name="message" class="form-control" rows="4" minlength="15" maxlength="1500" required placeholder="A little context about the project, role or challenge..."></textarea></div>
+            <button class="btn btn-accent w-100" type="submit">Prepare message <span aria-hidden="true">↗</span></button>
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite">Your message is validated in-browser and copied for you to send through GitHub. No private address or third-party form service is exposed.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container-xl d-flex flex-column flex-md-row justify-content-between gap-2"><span>© 2026 RICHARD / DECEMBER EDITION</span><span>BUILT WITH HTML, CSS &amp; VANILLA JAVASCRIPT</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+
+  <div class="modal fade" id="project-modal" tabindex="-1" aria-labelledby="project-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content project-modal-content">
+      <div class="modal-header"><span class="eyebrow">PROJECT FIELD NOTES</span><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body" id="project-modal-body"></div>
+    </div></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+</body>
+</html>

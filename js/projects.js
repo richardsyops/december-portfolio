@@ -1,0 +1,129 @@
+(() => {
+  const USER = 'richardsyops';
+  const grid = document.getElementById('project-grid');
+  const source = document.getElementById('project-source');
+  const count = document.getElementById('all-count');
+  const modalBody = document.getElementById('project-modal-body');
+  const modalElement = document.getElementById('project-modal');
+  const curated = [
+    { name: 'Nkiru’s Kitchen', repo: 'Nkiru-s-Kitchen', category: 'frontend', icon: 'NK', description: 'A fictional Nigerian restaurant website concept with menu discovery, category filters and a persistent browser-only basket demo.', stack: ['HTML5','CSS3','Vanilla JS'], architecture: 'A browser-native multi-section experience. Menu state is filtered on the client, basket variants and quantities are persisted locally, and checkout feedback stays within the demo boundary.', focus: 'Commerce interaction, responsive layout and clear demo-state communication.' },
+    { name: 'JAMB CBT Simulator', repo: 'jamb-cbt-practice', category: 'frontend', icon: 'CBT', description: 'A browser-based JAMB practice simulator with 60 sample questions, a timed attempt, question review and session-based progress recovery. Not an official JAMB product.', stack: ['HTML5','CSS3','Vanilla JS'], architecture: 'The static app stores demo candidate and attempt state in browser storage, includes a two-hour practice timer, question navigation and a 60-question sample bank. Its scoring model is illustrative, not an official JAMB result calculation.', focus: 'Exam-style interaction, state restoration and clear demo boundaries.' },
+    { name: 'Multi-LLM Workspace', repo: 'Multi-LLM-Unified-Workspace', category: 'fullstack', icon: 'AI', description: 'An experimental local workspace for model requests, conversation sessions and optional web-search context.', stack: ['Python','FastAPI','SQLite','OpenRouter'], architecture: 'A FastAPI application routes model requests through OpenRouter, supports configured fallback models, stores sessions in SQLite and can add Tavily search context. It is a single-user learning project, not a hardened public service.', focus: 'API orchestration, local persistence and safe handling of untrusted context.' },
+    { name: 'Voidwalker', repo: 'voidwalker', category: 'frontend', icon: 'VW', description: 'A personal web experience and creative digital identity project.', stack: ['HTML5','CSS3','JavaScript'], architecture: 'A focused web experience built around its own visual identity and content. Open the repository for implementation and deployment details.', focus: 'Visual direction, responsive presentation and brand expression.' },
+    { name: 'December Edition Portfolio', repo: 'richardsyops.github.io', category: 'frontend', icon: 'R.', description: 'A personal developer portfolio focused on selected builds, clear project storytelling and recruiter-friendly navigation.', stack: ['HTML5','CSS3','JavaScript'], architecture: 'A static, browser-native portfolio with semantic page structure, responsive CSS and modular JavaScript. The project is deployed as a GitHub Pages site.', focus: 'Personal branding, accessibility and frontend craft.' },
+    { name: 'Family Location Tracker', repo: 'Family-location-tracker-', category: 'fullstack', icon: 'FL', description: 'A family safety application focused on member approval, location visibility and SOS workflows.', stack: ['JavaScript','Firebase','Realtime Database'], architecture: 'The lightweight core combines authentication, approval status, member location and SOS signalling. Sensitive location access is designed around explicit authorization and database rules.', focus: 'Real-time state, permission boundaries and safety-first UX.' }
+  ];
+  let projects = curated.map(item => ({ ...item, url: `https://github.com/${USER}/${item.repo}`, stars: null, language: null, updated: null }));
+  let activeFilter = 'all';
+
+  function safeText(value) { return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
+  function projectCard(project, index) {
+    const tags = (project.stack || []).slice(0, 3).map(tag => `<span class="project-tag">${safeText(tag)}</span>`).join('');
+    const stats = [project.language, Number.isFinite(project.stars) ? `★ ${project.stars}` : null].filter(Boolean).join(' · ') || 'CURATED PROJECT';
+    return `<div class="col-md-6 col-xl-4"><article class="project-card">
+      <div class="project-card-top"><span class="project-index">0${index + 1} / SELECTED</span><span class="project-icon">${safeText(project.icon || 'R.')}</span></div>
+      <span class="project-category">${project.category === 'frontend' ? 'FRONTEND' : 'FULL-STACK / TOOLS'}</span>
+      <h3>${safeText(project.name)}</h3><p>${safeText(project.description)}</p>
+      <div class="project-tags">${tags}</div>
+      <div class="project-card-footer"><button type="button" data-project="${safeText(project.repo)}">Architecture notes ↗</button><a href="${safeText(project.url)}" target="_blank" rel="noopener noreferrer">Repository ↗</a></div>
+      <span class="project-stats mt-2">${safeText(stats)}</span>
+    </article></div>`;
+  }
+  function render() {
+    const filtered = projects.filter(project => activeFilter === 'all' || project.category === activeFilter);
+    if (count) count.textContent = String(projects.length).padStart(2, '0');
+    if (!filtered.length) { grid.innerHTML = '<div class="col-12"><div class="no-projects">No projects in this category yet.</div></div>'; return; }
+    grid.innerHTML = filtered.map((project, index) => projectCard(project, index)).join('');
+  }
+  function showModal(repo) {
+    const project = projects.find(item => item.repo === repo);
+    if (!project || !modalBody || !window.bootstrap) return;
+    modalBody.innerHTML = `<p class="eyebrow">${project.category === 'frontend' ? 'FRONTEND ENGINEERING' : 'PRODUCT & SYSTEMS'}</p>
+      <h2 class="modal-project-title" id="project-modal-title">${safeText(project.name)}</h2>
+      <p class="modal-project-description">${safeText(project.description)}</p>
+      <div class="modal-detail-grid">
+        <div class="modal-detail"><span>ARCHITECTURE</span><p>${safeText(project.architecture || 'See the repository README and source for implementation details.')}</p></div>
+        <div class="modal-detail"><span>ENGINEERING FOCUS</span><p>${safeText(project.focus || 'Product thinking, interface quality and maintainable implementation.')}</p></div>
+      </div>
+      <div class="project-tags mb-4">${(project.stack || []).map(tag => `<span class="project-tag">${safeText(tag)}</span>`).join('')}</div>
+      <div class="modal-links"><a href="${safeText(project.url)}" target="_blank" rel="noopener noreferrer">Open GitHub repository ↗</a>${project.homepage ? `<a href="${safeText(project.homepage)}" target="_blank" rel="noopener noreferrer">Live project ↗</a>` : ''}</div>`;
+    bootstrap.Modal.getOrCreateInstance(modalElement).show();
+  }
+  grid?.addEventListener('click', event => {
+    const button = event.target.closest('[data-project]');
+    if (button) showModal(button.dataset.project);
+  });
+  document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+    activeFilter = button.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(item => { const active = item === button; item.classList.toggle('active', active); item.setAttribute('aria-pressed', String(active)); });
+    render();
+  }));
+
+  async function loadCommitCount() {
+    const value = document.getElementById('commit-count');
+    const note = document.getElementById('commit-count-note');
+    try {
+      const response = await fetch('https://api.github.com/search/commits?q=author:richardsyops+committer-date:2026-01-01..2026-12-31&per_page=1', { headers: { Accept: 'application/vnd.github+json' } });
+      if (!response.ok) throw new Error('Commit search unavailable');
+      const data = await response.json();
+      if (value) value.textContent = String(data.total_count ?? '—');
+      if (note) note.textContent = 'Public commits matched to 2026';
+    } catch {
+      if (value) value.textContent = '—';
+      if (note) note.textContent = 'GitHub activity count unavailable';
+    }
+  }
+
+  async function loadGitHub() {
+    try {
+      const [response, profileResponse] = await Promise.all([
+        fetch(`https://api.github.com/users/${USER}/repos?type=owner&sort=updated&per_page=100`, { headers: { Accept: 'application/vnd.github+json' } }),
+        fetch(`https://api.github.com/users/${USER}`, { headers: { Accept: 'application/vnd.github+json' } })
+      ]);
+      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+      const data = await response.json();
+      if (profileResponse.ok) {
+        const profile = await profileResponse.json();
+        const bio = document.getElementById('github-bio');
+        if (bio && profile.bio) { bio.textContent = profile.bio; bio.hidden = false; }
+        const websiteLink = document.getElementById('profile-website');
+        if (websiteLink && profile.blog) {
+          const website = /^https?:\/\//i.test(profile.blog) ? profile.blog : `https://${profile.blog}`;
+          try {
+            const parsed = new URL(website);
+            if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+              websiteLink.href = parsed.href;
+              websiteLink.textContent = 'Website ↗';
+              websiteLink.hidden = false;
+            }
+          } catch { /* ignore invalid profile URL */ }
+        }
+        const xLink = document.getElementById('profile-x');
+        if (xLink && profile.twitter_username) {
+          xLink.href = `https://x.com/${encodeURIComponent(profile.twitter_username)}`;
+          xLink.hidden = false;
+        }
+      }
+      const byName = new Map(data.map(repo => [repo.name.toLowerCase(), repo]));
+      projects = curated.map(item => {
+        const live = byName.get(item.repo.toLowerCase());
+        return live ? { ...item, url: live.html_url, stars: live.stargazers_count, language: live.language, homepage: live.homepage || null, description: live.description || item.description } : { ...item, url: `https://github.com/${USER}/${item.repo}` };
+      });
+      if (source) source.textContent = 'GITHUB API + CURATED CONTEXT';
+      const repoCount = document.getElementById('repo-count');
+      const repoNote = document.getElementById('repo-count-note');
+      if (repoCount) repoCount.textContent = String(data.length);
+      if (repoNote) repoNote.textContent = 'Public repositories returned by GitHub';
+    } catch (error) {
+      if (source) source.textContent = 'CURATED FALLBACK / API UNAVAILABLE';
+      const repoCount = document.getElementById('repo-count');
+      const repoNote = document.getElementById('repo-count-note');
+      if (repoCount) repoCount.textContent = '—';
+      if (repoNote) repoNote.textContent = 'Live count unavailable; project cards remain available';
+    }
+    render();
+  }
+  render();
+  loadGitHub();
+  loadCommitCount();
+})();
