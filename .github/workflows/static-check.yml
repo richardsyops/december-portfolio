@@ -1,0 +1,26 @@
+name: Static site checks
+on:
+  push:
+    branches: [main, feat/december-edition-portfolio]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check JavaScript syntax
+        run: |
+          node --check js/main.js
+          node --check js/projects.js
+          node --check js/themes.js
+      - name: Check HTML references and placeholders
+        run: python3 scripts/check_site.py
