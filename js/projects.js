@@ -15,6 +15,26 @@
   ];
   let projects = curated.map(item => ({ ...item, url: `https://github.com/${USER}/${item.repo}`, stars: null, language: null, updated: null }));
   let activeFilter = 'all';
+  const CACHE_KEY = 'december-github-cache-v1';
+  const CACHE_TTL = 15 * 60 * 1000;
+  function readCache() {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+      return cached && Date.now() - cached.savedAt < CACHE_TTL ? cached.data : null;
+    } catch { return null; }
+  }
+  function writeCache(data) {
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data })); } catch { /* storage can be unavailable or full */ }
+  }
+  async function githubFetch(url) {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 6500);
+    try {
+      const response = await fetch(url, { headers: { Accept: 'application/vnd.github+json' }, signal: controller.signal });
+      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+      return response.json();
+    } finally { window.clearTimeout(timeout); }
+  }
 
   function safeText(value) { return String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
   function projectCard(project, index) {
@@ -63,9 +83,7 @@
     const value = document.getElementById('commit-count');
     const note = document.getElementById('commit-count-note');
     try {
-      const response = await fetch('https://api.github.com/search/commits?q=author:richardsyops+committer-date:2026-01-01..2026-12-31&per_page=1', { headers: { Accept: 'application/vnd.github+json' } });
-      if (!response.ok) throw new Error('Commit search unavailable');
-      const data = await response.json();
+      const data = await githubFetch('https://api.github.com/search/commits?q=author:richardsyops+committer-date:2026-01-01..2026-12-31&per_page=1');
       if (value) value.textContent = String(data.total_count ?? '—');
       if (note) note.textContent = 'Public commits matched to 2026';
     } catch {
@@ -76,14 +94,13 @@
 
   async function loadGitHub() {
     try {
-      const [response, profileResponse] = await Promise.all([
-        fetch(`https://api.github.com/users/${USER}/repos?type=owner&sort=updated&per_page=100`, { headers: { Accept: 'application/vnd.github+json' } }),
-        fetch(`https://api.github.com/users/${USER}`, { headers: { Accept: 'application/vnd.github+json' } })
+      const cached = readCache();
+      const [data, profile] = cached ? [cached.repos, cached.profile] : await Promise.all([
+        githubFetch(`https://api.github.com/users/${USER}/repos?type=owner&sort=updated&per_page=100`),
+        githubFetch(`https://api.github.com/users/${USER}`)
       ]);
-      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
-      const data = await response.json();
-      if (profileResponse.ok) {
-        const profile = await profileResponse.json();
+      if (!cached) writeCache({ repos: data, profile });
+      {
         const bio = document.getElementById('github-bio');
         if (bio && profile.bio) { bio.textContent = profile.bio; bio.hidden = false; }
         const websiteLink = document.getElementById('profile-website');
@@ -112,8 +129,8 @@
       if (source) source.textContent = 'GITHUB API + CURATED CONTEXT';
       const repoCount = document.getElementById('repo-count');
       const repoNote = document.getElementById('repo-count-note');
-      if (repoCount) repoCount.textContent = String(data.length);
-      if (repoNote) repoNote.textContent = 'Public repositories returned by GitHub';
+      if (repoCount) repoCount.textContent = Number.isFinite(profile.public_repos) ? String(profile.public_repos) : String(data.length);
+      if (repoNote) repoNote.textContent = 'Public repositories on the GitHub profile';
     } catch (error) {
       if (source) source.textContent = 'CURATED FALLBACK / API UNAVAILABLE';
       const repoCount = document.getElementById('repo-count');
@@ -122,6 +139,7 @@
       if (repoNote) repoNote.textContent = 'Live count unavailable; project cards remain available';
     }
     render();
+    if (grid) grid.setAttribute('aria-busy', 'false');
   }
   render();
   loadGitHub();
