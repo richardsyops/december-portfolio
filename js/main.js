@@ -71,6 +71,7 @@
     catch { if (feedback) feedback.textContent = 'Copy was blocked by the browser. Select and copy the summary manually.'; }
   });
   document.getElementById('share-wrapped')?.addEventListener('click', async () => {
+    window.dispatchEvent(new Event('december:confetti'));
     try {
       if (navigator.share) { await navigator.share({ title: 'Richard — 2026 Dev Wrapped', text: summary }); if (feedback) feedback.textContent = 'Share sheet opened.'; }
       else { await copyText(summary); if (feedback) feedback.textContent = 'Share is unavailable here; summary copied instead.'; }
