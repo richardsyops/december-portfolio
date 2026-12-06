@@ -59,7 +59,22 @@
     render();
   }));
 
-  async function loadCommitCount() {\n    const value = document.getElementById('commit-count');\n    const note = document.getElementById('commit-count-note');\n    try {\n      const response = await fetch('https://api.github.com/search/commits?q=author:richardsyops+committer-date:2026-01-01..2026-12-31&per_page=1', { headers: { Accept: 'application/vnd.github+json' } });\n      if (!response.ok) throw new Error('Commit search unavailable');\n      const data = await response.json();\n      if (value) value.textContent = String(data.total_count ?? '—');\n      if (note) note.textContent = 'Public commits matched to 2026';\n    } catch {\n      if (value) value.textContent = '—';\n      if (note) note.textContent = 'GitHub activity count unavailable';\n    }\n  }\n\n  async function loadGitHub() {
+  async function loadCommitCount() {
+    const value = document.getElementById('commit-count');
+    const note = document.getElementById('commit-count-note');
+    try {
+      const response = await fetch('https://api.github.com/search/commits?q=author:richardsyops+committer-date:2026-01-01..2026-12-31&per_page=1', { headers: { Accept: 'application/vnd.github+json' } });
+      if (!response.ok) throw new Error('Commit search unavailable');
+      const data = await response.json();
+      if (value) value.textContent = String(data.total_count ?? '—');
+      if (note) note.textContent = 'Public commits matched to 2026';
+    } catch {
+      if (value) value.textContent = '—';
+      if (note) note.textContent = 'GitHub activity count unavailable';
+    }
+  }
+
+  async function loadGitHub() {
     try {
       const response = await fetch(`https://api.github.com/users/${USER}/repos?type=owner&sort=updated&per_page=100`, { headers: { Accept: 'application/vnd.github+json' } });
       if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
@@ -84,5 +99,6 @@
     render();
   }
   render();
-  loadGitHub();\n  loadCommitCount();
+  loadGitHub();
+  loadCommitCount();
 })();
