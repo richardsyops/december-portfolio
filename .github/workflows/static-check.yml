@@ -1,7 +1,7 @@
 name: Static site checks
 on:
   push:
-    branches: [main, feat/december-edition-portfolio]
+    branches: [main, feat/december-edition-portfolio, feat/december-portfolio-optimization]
   pull_request:
     branches: [main]
 permissions:
@@ -22,5 +22,5 @@ jobs:
           node --check js/main.js
           node --check js/projects.js
           node --check js/themes.js
-      - name: Check HTML references and placeholders
+      - name: Check HTML, local assets, accessibility basics and SEO
         run: python3 scripts/check_site.py
