@@ -57,7 +57,7 @@
 
   function draw(time) {
     if (!ctx || !effects || document.hidden) { frame = 0; return; }
-    if (time - lastFrame < 28) { frame = requestAnimationFrame(draw); return; }
+    if (time - lastFrame < 16) { frame = requestAnimationFrame(draw); return; }
     lastFrame = time;
     ctx.clearRect(0, 0, width, height);
     const detty = theme === 'detty';
