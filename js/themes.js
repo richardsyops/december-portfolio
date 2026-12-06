@@ -61,7 +61,15 @@
     lastFrame = time;
     ctx.clearRect(0, 0, width, height);
     const detty = theme === 'detty';
+    particles = particles.filter(p => !p.confetti || p.life > 0);
     particles.forEach(p => {
+      if (p.confetti) {
+        p.x += p.vx; p.y += p.vy; p.vy += .045; p.life -= 1;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.life * .08);
+        ctx.fillStyle = p.color; ctx.globalAlpha = Math.max(0, Math.min(1, p.life / 45));
+        ctx.fillRect(-p.r, -p.r * 1.8, p.r * 2, p.r * 3.6); ctx.restore();
+        return;
+      }
       p.y += p.speed;
       p.x += p.drift;
       if (p.y > height + 5) { p.y = -5; p.x = Math.random() * width; }
@@ -86,7 +94,15 @@
     ctx?.clearRect(0, 0, width, height);
   }
 
-  window.addEventListener('december:confetti', () => {\n    if (!effects || theme === 'editorial') return;\n    const colors = theme === 'detty' ? ['#e6bd52', '#56d5a0', '#c38cff'] : ['#74e2f5', '#459bd8', '#f1d18b'];\n    for (let i = 0; i < 48; i += 1) {\n      particles.push({ x: width * .5, y: height * .36, vx: (Math.random() - .5) * 7, vy: (Math.random() - 1.1) * 6, r: Math.random() * 3 + 2, life: 45 + Math.random() * 35, confetti: true, color: colors[i % colors.length] });\n    }\n  });\n\n  themeSelect?.addEventListener('change', event => {
+  window.addEventListener('december:confetti', () => {
+    if (!effects || theme === 'editorial') return;
+    const colors = theme === 'detty' ? ['#e6bd52', '#56d5a0', '#c38cff'] : ['#74e2f5', '#459bd8', '#f1d18b'];
+    for (let i = 0; i < 48; i += 1) {
+      particles.push({ x: width * .5, y: height * .36, vx: (Math.random() - .5) * 7, vy: (Math.random() - 1.1) * 6, r: Math.random() * 3 + 2, life: 45 + Math.random() * 35, confetti: true, color: colors[i % colors.length] });
+    }
+  });
+
+  themeSelect?.addEventListener('change', event => {
     theme = validThemes.includes(event.target.value) ? event.target.value : 'winter';
     apply();
   });
