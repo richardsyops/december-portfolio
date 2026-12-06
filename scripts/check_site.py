@@ -61,11 +61,11 @@ if not re.search(r"<title>[^<]+</title>", html, re.IGNORECASE):
     errors.append("Missing or empty document title")
 if len(parser.meta.get("description", "")) < 50:
     errors.append("Missing or too-short meta description")
-if not re.search(r'<link[^>]+rel=["\\']canonical["\\']', html, re.IGNORECASE):
+if not re.search(r"<link[^>]+rel=['\\"]canonical['\\"]", html, re.IGNORECASE):
     errors.append("Missing canonical URL")
 if not (ROOT / "robots.txt").is_file() or not (ROOT / "sitemap.xml").is_file():
     errors.append("robots.txt or sitemap.xml is missing")
-structured = re.search(r'<script type=["\\']application/ld\\+json["\\']>(.*?)</script>', html, re.IGNORECASE | re.DOTALL)
+structured = re.search(r"<script type=['\\"]application/ld\\+json['\\"]>(.*?)</script>", html, re.IGNORECASE | re.DOTALL)
 if not structured:
     errors.append("Missing JSON-LD structured data")
 else:
