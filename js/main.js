@@ -64,7 +64,8 @@
     field.value = text; field.style.position = 'fixed'; field.style.opacity = '0';
     document.body.appendChild(field); field.select();
     const success = document.execCommand('copy'); field.remove();
-    return success;
+    if (!success) throw new Error('Clipboard copy was rejected');
+    return true;
   }
   document.getElementById('copy-wrapped')?.addEventListener('click', async () => {
     try { await copyText(summary); if (feedback) feedback.textContent = 'Wrapped summary copied.'; }
