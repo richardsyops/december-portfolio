@@ -39,7 +39,7 @@
 
   function resize() {
     if (!canvas || !ctx) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = Math.floor(width * dpr);
@@ -47,7 +47,7 @@
     canvas.style.width = width + 'px';
     canvas.style.height = height + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.min(95, Math.floor(width / 14));
+    const count = Math.min(56, Math.floor(width / 22));
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * width, y: Math.random() * height,
       r: Math.random() * 1.8 + .5, speed: Math.random() * .65 + .25,
@@ -57,7 +57,7 @@
 
   function draw(time) {
     if (!ctx || !effects || document.hidden) { frame = 0; return; }
-    if (time - lastFrame < 16) { frame = requestAnimationFrame(draw); return; }
+    if (time - lastFrame < 32) { frame = requestAnimationFrame(draw); return; }
     lastFrame = time;
     ctx.clearRect(0, 0, width, height);
     const detty = theme === 'detty';
@@ -108,8 +108,14 @@
   });
   modeToggle?.addEventListener('click', () => { mode = mode === 'dark' ? 'light' : 'dark'; apply(); });
   effectsToggle?.addEventListener('click', () => { effects = !effects && !reducedMotion.matches; apply(); });
-  window.addEventListener('resize', resize, { passive: true });
+  let resizeFrame = 0;
+  window.addEventListener('resize', () => {
+    if (resizeFrame) cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => { resizeFrame = 0; if (frame) resize(); });
+  }, { passive: true });
   document.addEventListener('visibilitychange', () => document.hidden ? stop() : apply());
-  reducedMotion.addEventListener?.('change', event => { if (event.matches) effects = false; apply(); });
+  const onMotionPreferenceChange = event => { if (event.matches) effects = false; apply(); };
+  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', onMotionPreferenceChange);
+  else reducedMotion.addListener?.(onMotionPreferenceChange);
   apply();
 })();
