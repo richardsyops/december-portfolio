@@ -6,14 +6,69 @@
   const modalBody = document.getElementById('project-modal-body');
   const modalElement = document.getElementById('project-modal');
   const curated = [
-    { name: 'Nkiru’s Kitchen', repo: 'Nkiru-s-Kitchen', category: 'frontend', icon: 'NK', description: 'A fictional Nigerian restaurant website concept with menu discovery, category filters and a persistent browser-only basket demo.', stack: ['HTML5','CSS3','Vanilla JS'], architecture: 'A browser-native multi-section experience. Menu state is filtered on the client, basket variants and quantities are persisted locally, and checkout feedback stays within the demo boundary.', focus: 'Commerce interaction, responsive layout and clear demo-state communication.' },
-    { name: 'JAMB CBT Simulator', repo: 'jamb-cbt-practice', category: 'frontend', icon: 'CBT', description: 'A browser-based JAMB practice simulator with 60 sample questions, a timed attempt, question review and session-based progress recovery. Not an official JAMB product.', stack: ['HTML5','CSS3','Vanilla JS'], architecture: 'The static app stores demo candidate and attempt state in browser storage, includes a two-hour practice timer, question navigation and a 60-question sample bank. Its scoring model is illustrative, not an official JAMB result calculation.', focus: 'Exam-style interaction, state restoration and clear demo boundaries.' },
-    { name: 'Multi-LLM Workspace', repo: 'Multi-LLM-Unified-Workspace', category: 'fullstack', icon: 'AI', description: 'An experimental local workspace for model requests, conversation sessions and optional web-search context.', stack: ['Python','FastAPI','SQLite','OpenRouter'], architecture: 'A FastAPI application routes model requests through OpenRouter, supports configured fallback models, stores sessions in SQLite and can add Tavily search context. It is a single-user learning project, not a hardened public service.', focus: 'API orchestration, local persistence and safe handling of untrusted context.' },
-    { name: 'Voidwalker', repo: 'voidwalker', category: 'frontend', icon: 'VW', description: 'A personal web experience and creative digital identity project.', stack: ['HTML5','CSS3','JavaScript'], architecture: 'A focused web experience built around its own visual identity and content. Open the repository for implementation and deployment details.', focus: 'Visual direction, responsive presentation and brand expression.' },
-    { name: 'December Edition Portfolio', repo: 'richardsyops.github.io', category: 'frontend', icon: 'R.', description: 'A personal developer portfolio focused on selected builds, clear project storytelling and recruiter-friendly navigation.', stack: ['HTML5','CSS3','JavaScript'], architecture: 'A static, browser-native portfolio with semantic page structure, responsive CSS and modular JavaScript. The project is deployed as a GitHub Pages site.', focus: 'Personal branding, accessibility and frontend craft.' },
-    { name: 'Family Location Tracker', repo: 'Family-location-tracker-', category: 'fullstack', icon: 'FL', description: 'A family safety application focused on member approval, location visibility and SOS workflows.', stack: ['JavaScript','Firebase','Realtime Database'], architecture: 'The lightweight core combines authentication, approval status, member location and SOS signalling. Sensitive location access is designed around explicit authorization and database rules.', focus: 'Real-time state, permission boundaries and safety-first UX.' }
+    {
+      name: 'MyYear Recap',
+      repo: 'myyear-recap',
+      category: 'frontend',
+      icon: 'MY',
+      description: 'A private offline-first yearbook for memories, milestones and people, with browser-owned storage and portable backups.',
+      stack: ['React','TypeScript','IndexedDB','PWA'],
+      architecture: 'A Vite application stores memory records and compressed photos in IndexedDB, falls back to localStorage when IndexedDB is blocked, and supports validated JSON backup/restore, print layouts and share-card exports.',
+      focus: 'Personal data ownership, resilient browser storage and careful backup recovery.'
+    },
+    {
+      name: 'SkillForge Learning',
+      repo: 'skillforge-learning',
+      category: 'frontend',
+      icon: 'SF',
+      description: 'A browser-first JavaScript learning workbench with guided lessons, coding challenges and isolated assessment execution.',
+      stack: ['Vanilla JS','HTML5','CSS3','Playwright'],
+      architecture: 'A local-first learning app tracks lesson progress and challenge attempts. Submitted code runs in an opaque-origin iframe and a dedicated worker with restrictive network access and a bounded execution time.',
+      focus: 'Learning experience design, sandbox boundaries and deterministic feedback.'
+    },
+    {
+      name: 'Family Location Tracker',
+      owner: 'Team-Daredevil',
+      repo: 'Family-location-tracker-',
+      category: 'fullstack',
+      icon: 'FL',
+      description: 'A consent-first family safety application for approved membership, live location visibility and SOS status.',
+      stack: ['JavaScript','Firebase Auth','Realtime Database','Vercel'],
+      architecture: 'Firebase Authentication and trusted admin custom claims gate membership. Realtime Database rules restrict location writes to each approved member. The project requires Firebase rules/functions deployment and first-admin setup before family use.',
+      focus: 'Permission boundaries, real-time state and safety-first UX.'
+    },
+    {
+      name: 'Multi-LLM Workspace',
+      repo: 'Multi-LLM-Unified-Workspace',
+      category: 'fullstack',
+      icon: 'AI',
+      description: 'An experimental local workspace for model requests, conversation sessions and optional web-search context.',
+      stack: ['Python','FastAPI','SQLite','OpenRouter'],
+      architecture: 'A FastAPI application routes model requests through OpenRouter, supports configured fallback models, stores sessions in SQLite and can add Tavily search context. It is a single-user learning project, not a hardened public service.',
+      focus: 'API orchestration, local persistence and safe handling of untrusted context.'
+    },
+    {
+      name: 'JAMB CBT Simulator',
+      repo: 'jamb-cbt-practice',
+      category: 'frontend',
+      icon: 'CBT',
+      description: 'A browser-based JAMB practice simulator with 60 sample questions, timed attempts, question review and session recovery. Not an official JAMB product.',
+      stack: ['HTML5','CSS3','Vanilla JS'],
+      architecture: 'The static app stores practice candidate and attempt state in browser storage, includes question navigation and a 60-question sample bank, and validates question-bank integrity. Its scoring model is illustrative, not an official JAMB result calculation.',
+      focus: 'Exam-style interaction, state restoration and clear demo boundaries.'
+    },
+    {
+      name: 'December Product Lab',
+      repo: 'december-projects-hub',
+      category: 'fullstack',
+      icon: 'LAB',
+      description: 'A suite of eight distinct local-first product experiments across money, community, queues, creator workflows, events, memories and learning.',
+      stack: ['HTML5','CSS3','JavaScript','React','TypeScript'],
+      architecture: 'The suite deliberately avoids a shared dashboard template. Each product has a separate user workflow and visual direction, with browser-owned data and export/import where it fits the experience.',
+      focus: 'Product discovery, distinct interaction models and honest prototype boundaries.'
+    }
   ];
-  let projects = curated.map(item => ({ ...item, url: `https://github.com/${USER}/${item.repo}`, stars: null, language: null, updated: null }));
+  let projects = curated.map(item => ({ ...item, url: `https://github.com/${item.owner || USER}/${item.repo}`, stars: null, language: null, updated: null }));
   let activeFilter = 'all';
   const CACHE_KEY = 'december-github-cache-v1';
   const CACHE_TTL = 15 * 60 * 1000;
@@ -124,7 +179,7 @@
       const byName = new Map(data.map(repo => [repo.name.toLowerCase(), repo]));
       projects = curated.map(item => {
         const live = byName.get(item.repo.toLowerCase());
-        return live ? { ...item, url: live.html_url, stars: live.stargazers_count, language: live.language, homepage: live.homepage || null, description: live.description || item.description } : { ...item, url: `https://github.com/${USER}/${item.repo}` };
+        return live ? { ...item, url: live.html_url, stars: live.stargazers_count, language: live.language, homepage: live.homepage || null, description: live.description || item.description } : { ...item, url: `https://github.com/${item.owner || USER}/${item.repo}` };
       });
       if (source) source.textContent = 'GITHUB API + CURATED CONTEXT';
       const repoCount = document.getElementById('repo-count');
